@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="alert alert-danger" style="max-width: 600px; margin: 0 auto;">
+    <h2>Potwierdzenie usunięcia</h2>
+    <p>Czy na pewno chcesz usunąć samochód: <strong>{{ object.brand.name }} {{ object.model_name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Tak, usuń</button>
+        <a href="{% url 'car-list' %}" class="btn btn-secondary">Anuluj</a>
+    </form>
+</div>
+{% endblock %}
